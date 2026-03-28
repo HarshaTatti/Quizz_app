@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Quiz App</title>
+
+    <!-- Google Fonts: Syne for headings, DM Sans for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Decorative background blobs -->
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+
+    <!-- ── Main quiz container ── -->
+    <main class="quiz-wrapper" id="quizWrapper">
+
+      <!-- Header: logo mark + title -->
+      <header class="quiz-header">
+        <div class="logo-mark" aria-hidden="true">
+          <span>Q</span>
+        </div>
+        <h1 class="quiz-title">Web Dev Quiz</h1>
+      </header>
+
+      <!-- Progress bar (shown during the quiz) -->
+      <div class="progress-bar-track" id="progressTrack" aria-label="Quiz progress">
+        <div class="progress-bar-fill" id="progressFill"></div>
+      </div>
+
+      <!-- Question counter -->
+      <p class="question-counter" id="questionCounter">Question 1 of 10</p>
+
+      <!-- ── Question section ── -->
+      <section class="question-section" id="questionSection">
+        <p class="question-text" id="questionText">Question goes here</p>
+
+        <!-- Answer buttons are dynamically injected here by script.js -->
+        <div class="answers-grid" id="answersGrid"></div>
+      </section>
+
+      <!-- "Next Question" button — hidden until an answer is chosen -->
+      <button class="btn-next" id="nextBtn" aria-label="Go to next question">
+        Next <span aria-hidden="true">→</span>
+      </button>
+
+      <!-- ── Results section (hidden until quiz ends) ── -->
+      <section class="result-section hidden" id="resultSection" aria-live="polite">
+        <div class="result-icon" id="resultIcon" aria-hidden="true"></div>
+        <h2 class="result-heading" id="resultHeading">Quiz Complete!</h2>
+        <p class="result-score" id="resultScore">Your Score: 0 out of 10</p>
+        <p class="result-message" id="resultMessage">Keep practising!</p>
+
+        <!-- Restart button -->
+        <button class="btn-restart" id="restartBtn">
+          Play Again <span aria-hidden="true">↺</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- External JavaScript — deferred so DOM is ready first -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
